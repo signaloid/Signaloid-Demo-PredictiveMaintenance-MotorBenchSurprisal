@@ -1,0 +1,30 @@
+#
+#	Athens. The computation is a sum of independent copies of one empirical
+#	distribution, followed by a logarithm. The copies come from
+#	UxHwDoubleGetIndependentCopy, so Athens suffices.
+#
+MinimumCore:
+      Class: C0Pro
+      Microarchitecture: Athens
+      CorrelationTracking: Autocorrelation
+      MemorySize: 32000000
+      Precision: 128
+
+TraceVariables:
+    - File: "main.c"
+      LineNumber: 109
+      Expression: "outputVariables[0]"
+
+#
+#	Evaluated at the reading where the winding at rated current first runs
+#	10 K hotter than when healthy. tools/generate-motor-stream.py computes it
+#	from the fault and prints it.
+#
+BenchmarkingVariables:
+    - VariableName: outputVariables[0]
+      VariableDescription: Surprisal of the latest reading against the healthy first day
+      OutputObject: Distribution
+      CommandLineArguments: -S 0 -n 2737
+
+BenchmarkingAllOutputs:
+    - CommandLineArguments: -S 1 -n 2737

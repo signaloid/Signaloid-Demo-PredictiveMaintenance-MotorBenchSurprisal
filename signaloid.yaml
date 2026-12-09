@@ -1,12 +1,12 @@
 #
-#	Athens. The computation is a sum of independent copies of one empirical
+#	Rome. The computation is a sum of independent copies of one empirical
 #	distribution, followed by a logarithm. The copies come from
-#	UxHwDoubleGetIndependentCopy, so Athens suffices.
+#	UxHwDoubleGetIndependentCopy, so basic dependency tracking suffices.
 #
 MinimumCore:
       Class: C0Pro
-      Microarchitecture: Athens
-      CorrelationTracking: Autocorrelation
+      Microarchitecture: Rome
+      DependencyTracking: Basic
       MemorySize: 32000000
       Precision: 128
 
